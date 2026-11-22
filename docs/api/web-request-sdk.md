@@ -134,8 +134,8 @@ On `sdk.eventInterface` (a PostOffice interface):
 
 ## In Node
 
-The request protocol is the same for MCP servers and CLIs: `@muffin/atom-websdk/core` exports `RequestChannel`, which
-this SDK is built on. It has no DOM and needs no Muffin. See the
+The protocol is the same for MCP servers and CLIs: `@muffin/atom-websdk/core` exports `Connection` (below) and
+`RequestChannel`, which this SDK is built on. Neither has a DOM or needs Muffin. See the
 [atom-websdk README](https://github.com/FootLooseLabs/atom-websdk#node-requestchannel).
 
 ## Connection, without the framework

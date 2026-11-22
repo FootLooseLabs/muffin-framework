@@ -137,3 +137,32 @@ On `sdk.eventInterface` (a PostOffice interface):
 The request protocol is the same for MCP servers and CLIs: `@muffin/atom-websdk/core` exports `RequestChannel`, which
 this SDK is built on. It has no DOM and needs no Muffin. See the
 [atom-websdk README](https://github.com/FootLooseLabs/atom-websdk#node-requestchannel).
+
+## Connection, without the framework
+
+`WebRequestSdk` is a `Connection` with PostOffice's delivery on top. `Connection` is the same connection on its own:
+no `window.Muffin`, no PostOffice, no components, nothing on the page. Use it where only the connection is wanted: a
+Node client, a worker, or an embed that must leave its host page's globals alone.
+
+```js
+import { Connection } from '@muffin/atom-websdk/core'
+
+const connection = new Connection({
+    url: () => `wss://api.example.com/wsapi/${clientId}?auth=${token}`,  // asked on every connect
+    credential: async () => { token = await signIn() },                  // optional: run before every connect
+    socket: (url) => new WebSocket(url),                                 // optional: how a socket is opened
+    reconnect: true,                                                     // optional: as above
+})
+connection.on('state', showConnection)
+connection.on('resumed', readWhatWasMissed)
+await connection.connect()
+
+const reply = await connection.request('@svc/a:::AService', { subject: 'getDetails' }, { timeout: 5000 })
+await connection.subscribe('@svc/a|||Changes', (event) => show(event.result), { key: 'mine' })
+await connection.unsubscribe('@svc/a|||Changes', { key: 'mine' })
+connection.disconnect()
+```
+
+Its events are those of `eventInterface` above, through `on(type, fn)`; `on('*', (type, payload) => …)` hears them all.
+A subscription is one route per `key`: the gateway is told to end it when the last route ends, and it is made again
+after a reconnect.

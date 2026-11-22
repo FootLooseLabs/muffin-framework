@@ -181,3 +181,16 @@ test('request(address, …) is webrequest; the earlier lexeme form still works',
         return [r.addr?.ok?.result, r.lexeme?.ok?.result];
     }).toEqual(['a', 'b']);
 });
+
+test('what apps on earlier versions read and write on it still works', async ({ page }) => {
+    await open(page)
+    const r = await page.evaluate(async () => {
+        const token = await sdk._generateToken('x')
+        const before = sdk._socketState
+        sdk._socketState = 0
+        const written = sdk._socketState
+        sdk._socketState = before
+        return { token: token.length, before, written, after: sdk._socketState, socket: sdk._connection?.socket instanceof WebSocket, opening: sdk._connecting }
+    })
+    expect(r).toEqual({ token: 64, before: 1, written: 0, after: 1, socket: true, opening: null })
+})

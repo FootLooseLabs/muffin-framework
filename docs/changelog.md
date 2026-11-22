@@ -4,6 +4,20 @@ Release history for `@muffin/atom-websdk`. Each release bundles the correspondin
 
 ---
 
+## 3.6.0 — element 0.11.0
+**CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.6.0/dist/sdk.min.js`
+
+- **`Connection`, in `@muffin/atom-websdk/core`:** the connection on its own, in any runtime — socket, credential on
+  every connect, keep-alive, requests, subscriptions, and `reconnect` — with no `window.Muffin`, PostOffice or
+  components. What it opens its socket with is given, so a browser, Node or a test can each supply theirs. See
+  [Connection, without the framework](/api/web-request-sdk#connection-without-the-framework).
+- **`WebRequestSdk` is built on it.** Its API, its events and their order, PostOffice delivery, and the private fields
+  apps on earlier versions read or write (`_socketState`, `_connection`, `_generateToken`) are unchanged.
+
+**Upgrading:** nothing to change.
+
+---
+
 ## 3.5.1 — element 0.11.0
 **CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.5.1/dist/sdk.min.js`
 

@@ -4,6 +4,26 @@ Release history for `@muffin/atom-websdk`. Each release bundles the correspondin
 
 ---
 
+## 3.7.0 — element 0.12.0
+**CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.7.0/dist/sdk.min.js`
+
+### Fixed
+- **`disconnectedCallback` is called when a component is removed from the page, once.** A component's first render puts
+  its markup in its element's place, so the browser reported the element disconnected right then, before `onConnect`
+  ran, and reported nothing when the markup was later removed. Every teardown ran at mount, did nothing, and never ran
+  again: listeners on `window` and `document`, animation frames, WebGL contexts and players outlived their pages. A
+  component is now removed when no node of its markup is in the document after the changes that took it out. A
+  re-render or a moved `childscope` child is not a removal. Its teardown runs once, through its class chain.
+- **A removed component lets go:** its store subscriptions end, its registry entry is dropped (`findInstance` no longer
+  finds it, and it can be collected), and it renders no more.
+
+**Upgrading:** teardown in `disconnectedCallback` (or `onDisconnect`) now runs when the component leaves the page,
+which is what it was written for. Code that worked around it (checking `_getDomNode()?.isConnected` in its own
+handlers) can be removed. A component that took its own markup out of the page and put it back in a later task is
+removed at the first step.
+
+---
+
 ## 3.6.0 — element 0.11.0
 **CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.6.0/dist/sdk.min.js`
 

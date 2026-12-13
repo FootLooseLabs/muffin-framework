@@ -92,7 +92,13 @@ Set `this.uiVars`, `this.stores`, `this.transitionSpace` here. Always call `supe
 Called after first render. Use for subscriptions, async data loading, child component wiring.
 
 ### `disconnectedCallback()`
-Called when removed from DOM. Always call `super.disconnectedCallback()`.
+Called once, when the component is removed from the page: when no node of its markup (`[data-component=uid]`) is in the
+document any more. Not when its first render puts its markup in its element's place, not when it re-renders, and not when
+a kept child (`childscope`) is moved. Undo here what `onConnect` and `postRender` set up — listeners on `window` or
+`document`, timers, animation frames, players. Always call `super.disconnectedCallback()`.
+
+Once removed, a component lets go of its store subscriptions and its registry entry and renders no more: a `uiVars`
+change, or `render()`, does nothing. Async work it started may still finish; check a flag set here before acting on it.
 
 ## State machine methods
 

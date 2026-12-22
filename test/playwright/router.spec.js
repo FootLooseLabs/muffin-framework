@@ -158,6 +158,26 @@ test.describe('formerly query style', () => {
     });
 });
 
+test.describe('the default route in path style', () => {
+    const options = { routeDelimiter: '/', basePath: '/models/' };
+    const routes = [{ name: 'explore', defaultRoute: true }, { name: 'learn' }];
+
+    test('its address is the base itself: one address for its page', async ({ page }) => {
+        await open(page, '/models/learn', options, routes);
+        expect(await page.evaluate(() => Muffin._router.href('explore'))).toBe('/models/');
+        expect(await page.evaluate(() => Muffin._router.href('explore', { tab: 'x' }))).toBe('/models/?tab=x');
+        await page.evaluate(() => Muffin._router.go('explore'));
+        expect(await here(page)).toBe('/models/');
+        expect((await seen(page)).at(-1).name).toBe('explore');
+    });
+
+    test('its name in the path is still read as it, and left as it is', async ({ page }) => {
+        await open(page, '/models/explore', options, routes);
+        expect(await seen(page)).toEqual([{ name: 'explore', params: {} }]);
+        expect(await here(page)).toBe('/models/explore');
+    });
+});
+
 // ─── query style ──────────────────────────────────────────────────────────────
 
 test.describe('query style', () => {

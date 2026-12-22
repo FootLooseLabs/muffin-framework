@@ -41,6 +41,8 @@ The router starts itself once the page has loaded (`DOMContentLoaded`): it shows
 
 Params are a standard query: `URLSearchParams` encodes them when written and decodes them when read. A route name is a path in readable form. Escapes that would change its meaning stay as they are: `%2F` for a slash inside a param, `%3F`, `%23`.
 
+In path style the default route's address is the base itself: `go('explore')` and `href('explore')` write `/models/`, so its page has one address. `/models/explore` is still read as it.
+
 Going to a route starts at its top, so the address `go()` and `href()` write has no hash, except in hash style, where the path and query stay where they are. A rewrite in place keeps the hash.
 
 ### What loading a page does

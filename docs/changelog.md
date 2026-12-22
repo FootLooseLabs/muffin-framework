@@ -4,6 +4,17 @@ Release history for `@muffin/atom-websdk`. Each release bundles the correspondin
 
 ---
 
+## 3.9.0 — element 0.14.0
+**CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.9.0/dist/sdk.min.js`
+
+- **In path style the default route's address is the base.** Going or linking to it writes `/models/`, no longer
+  `/models/explore`: one address for its page, so a search engine and a person each see one. An address with its name
+  (`/models/explore`) is still read as it, and left as it is.
+
+**Upgrading:** nothing to change. A path-style app's links to its default route now read as its base.
+
+---
+
 ## 3.8.0 — element 0.13.0
 **CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.8.0/dist/sdk.min.js`
 

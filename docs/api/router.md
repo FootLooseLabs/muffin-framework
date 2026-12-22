@@ -28,6 +28,7 @@ The router starts itself once the page has loaded (`DOMContentLoaded`): it shows
 |---|---|---|
 | `routeDelimiter` | `'?'` | The address style, i.e. where in the address the route is kept (see below). |
 | `basePath` | `'/'` | Path style only: where the app is mounted. Routes live below it, and the base itself (with or without its closing `/`) names no route. |
+| `formerly` | none | Path style only: `'?'` when the page routed in the query style before. Its addresses from then (`/models/?model/x`) are still read as their route and rewritten in the path style (`/models/model/x`), so the links it gave out keep working. Without it, a query is always params. |
 | `toggleClass` | `'_active'` | The class put on the active `[route]` element. |
 
 ## Address styles
@@ -47,6 +48,7 @@ Going to a route starts at its top, so the address `go()` and `href()` write has
 - **No history entry.** Back leaves the page; it doesn't step through a redirect.
 - **An address that names no route is left as it is.** `/` stays `/`, and `/?assistant-session=…` keeps its query. The default route is shown.
 - **The path-style form earlier versions wrote is read and rewritten in place, once** (`replaceState`). For example, `/learn&tab=x?utm_source=y` becomes `/learn?tab=x&utm_source=y`, so old links and bookmarks keep working.
+- **A page that moved from the query style says so (`formerly: '?'`), and its old addresses are rewritten in place too.** On the base path, a query that starts with a name (no `=`) is that route: `/models/?model/x&tab=a` becomes `/models/model/x?tab=a`. A query of params only (`/models/?utm_source=x`) is left as it is.
 - **In query and hash style, a name written with an empty value is still the name.** For example, `?learn=&tab=x` is read as route `learn`. That's what `URLSearchParams` makes of `?learn` when another script edits the query.
 
 ## The route table

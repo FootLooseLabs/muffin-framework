@@ -114,6 +114,50 @@ test.describe('path style', () => {
     });
 });
 
+// ─── a page that moved from the query style to the path style ─────────────────
+
+test.describe('formerly query style', () => {
+    const options = { routeDelimiter: '/', basePath: '/models/', formerly: '?' };
+    const routes = [{ name: 'explore', defaultRoute: true }];
+
+    test('an address it wrote then is read as its route and rewritten in the path style, in place', async ({ page }) => {
+        await open(page, '/models/?model/openai:gpt-4o&tab=x#top', options, routes);
+        expect(await seen(page)).toEqual([{ name: 'model/openai:gpt-4o', params: { tab: 'x' } }]);
+        expect(await here(page)).toBe('/models/model/openai:gpt-4o?tab=x#top');
+        expect(await added(page)).toBe(0);
+    });
+
+    test('its name is read as the query style read it (a reserved escape kept), and kept so', async ({ page }) => {
+        await open(page, '/models/?model/openai%3Agpt-4o', options, routes);
+        expect(await seen(page)).toEqual([{ name: 'model/openai%3Agpt-4o', params: {} }]);
+        expect(await here(page)).toBe('/models/model/openai%3Agpt-4o');
+    });
+
+    test('a path-style address is read as it is: its query is params, never a route', async ({ page }) => {
+        await open(page, '/models/model/a?flag', options, routes);
+        expect(await seen(page)).toEqual([{ name: 'model/a', params: { flag: '' } }]);
+        expect(await here(page)).toBe('/models/model/a?flag');
+    });
+
+    test('the base with a query of params only shows the default route, untouched', async ({ page }) => {
+        await open(page, '/models/?utm_source=x', options, routes);
+        expect(await seen(page)).toEqual([{ name: 'explore', params: { utm_source: 'x' } }]);
+        expect(await here(page)).toBe('/models/?utm_source=x');
+        expect(await added(page)).toBe(0);
+    });
+
+    test('without it, the same address is the default route with a param', async ({ page }) => {
+        await open(page, '/models/?model/a', { routeDelimiter: '/', basePath: '/models/' }, routes);
+        expect(await seen(page)).toEqual([{ name: 'explore', params: { 'model/a': '' } }]);
+        expect(await here(page)).toBe('/models/?model/a');
+    });
+
+    test('links are written in the path style', async ({ page }) => {
+        await open(page, '/models/', options, routes);
+        expect(await page.evaluate(() => Muffin._router.href('model/a'))).toBe('/models/model/a');
+    });
+});
+
 // ─── query style ──────────────────────────────────────────────────────────────
 
 test.describe('query style', () => {

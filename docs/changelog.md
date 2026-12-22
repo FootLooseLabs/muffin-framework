@@ -4,6 +4,18 @@ Release history for `@muffin/atom-websdk`. Each release bundles the correspondin
 
 ---
 
+## 3.8.0 — element 0.13.0
+**CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.8.0/dist/sdk.min.js`
+
+- **A page can move from the query style to the path style without breaking its links.** `new Muffin.Router({
+  routeDelimiter: '/', basePath: '/models/', formerly: '?' })` reads an address the page wrote in the query style
+  (`/models/?model/x&tab=a`) as its route, and rewrites it in place (`/models/model/x?tab=a`) when the page loads: no
+  history entry, the hash kept. A query of params only is left alone. See [Options](/api/router#options).
+
+**Upgrading:** nothing to change. Without `formerly` nothing reads differently.
+
+---
+
 ## 3.7.0 — element 0.12.0
 **CDN:** `https://cdn.jsdelivr.net/gh/FootLooseLabs/atom-websdk@3.7.0/dist/sdk.min.js`
 
